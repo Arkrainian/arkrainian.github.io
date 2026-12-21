@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /mfa
+
+Sitemap: https://arkrainian.github.io/sitemap.xml
