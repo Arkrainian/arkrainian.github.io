@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { resumeData } from '../../data/resumeData';
 import storm from '../../img/jets/f22-storm.webp';
 
-const { experience, education, awards, skills, otherSkills, secondResumeData } = resumeData;
+const { experience, leadership, education, awards, skills, otherSkills, secondResumeData } = resumeData;
 const { computerCompetencies } = secondResumeData.skillsAndCertifications;
 
 const skillGroups = [
@@ -26,6 +26,18 @@ export default function Record() {
               <h3>{job.role}</h3>
               <p className="meta">{job.company}, {job.period}</p>
               <ul>{job.description.map((d) => <li key={d}>{d}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="leadership" className="record">
+        <h2>Leadership</h2>
+        <div>
+          {leadership.map((l) => (
+            <article key={l.organization}>
+              <h3>{l.role}</h3>
+              <p className="meta">{l.organization}</p>
             </article>
           ))}
         </div>

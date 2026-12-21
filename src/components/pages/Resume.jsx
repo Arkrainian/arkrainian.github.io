@@ -222,10 +222,10 @@ const Resume = ({ defaultVersion }) => {
                   <div key={idx} className="kr-item">
                     <div className="kr-item-header">
                       <h4 className="kr-item-title">{mem.organization}</h4>
-                      <span className="kr-item-date-inline">{mem.dates}</span>
+                      {mem.dates && <span className="kr-item-date-inline">{mem.dates}</span>}
                     </div>
                     <div className="kr-item-sub">Office / Role: {mem.officeOrRole}</div>
-                    <p className="kr-item-desc">{mem.description}</p>
+                    {mem.description && <p className="kr-item-desc">{mem.description}</p>}
                   </div>
                 ))}
               </section>
@@ -367,10 +367,10 @@ const Resume = ({ defaultVersion }) => {
                   <div key={idx} className="kr-item">
                     <div className="kr-item-header">
                       <h4 className="kr-item-title">{mem.organization}</h4>
-                      <span className="kr-item-date-inline">{mem.dates}</span>
+                      {mem.dates && <span className="kr-item-date-inline">{mem.dates}</span>}
                     </div>
                     <div className="kr-item-sub">Office / Role Held: {mem.officeOrRole}</div>
-                    <p className="kr-item-desc">{mem.description}</p>
+                    {mem.description && <p className="kr-item-desc">{mem.description}</p>}
                   </div>
                 ))}
               </section>

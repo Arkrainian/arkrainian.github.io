@@ -12,6 +12,8 @@ const pick = (ids) => ids.map((id) => work.find((p) => p.id === id));
 
 const roles = [
   ['PULSE Astrophysics', 'Regional Director', '2026 to now'],
+  ['Cerritos High School', 'President of Creator Club, Vice President of Chikara, JNHS Director of Publicity', ''],
+  ['Be Strong', 'Student State Representative', '2025 to now'],
   ['LA Metro', 'Graphic design intern', '2026'],
   ['UC Irvine ICS Summer Academy', 'Two capstone awards', '2025'],
   ['CyberPatriot', 'Gold tier, semifinalist', '2026'],

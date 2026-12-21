@@ -7,7 +7,7 @@ export const REPLY_TIME = 'two days';
 const ROUTES = {
   '/': [SITE_NAME, 'Black hole simulators, flight models and machine learning projects by Krish, a high school student in Los Angeles.'],
   '/projects': ['Work', 'Every project by Krish: a black hole ray tracer, a Su-57 flight model, N-body gravity, machine learning and games.'],
-  '/record': ['Record', 'Experience, education and awards, including LA Metro, UC Irvine, CyberPatriot and PULSE Astrophysics.'],
+  '/record': ['Record', 'Experience, leadership, education and awards, including LA Metro, UC Irvine, CyberPatriot and PULSE Astrophysics.'],
   '/resume': ['Résumé', 'Krish’s one-page résumé, ready to print or save as a PDF.'],
   '/resume-2': ['Academic résumé', 'Krish’s one-page academic résumé, ready to print or save as a PDF.'],
   '/contact': ['Contact', `Write to Krish about a simulation, a game or something that flies. Replies come within ${REPLY_TIME}.`],

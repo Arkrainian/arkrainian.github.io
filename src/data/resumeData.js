@@ -102,6 +102,12 @@ export const resumeData = {
             }
         }
     ],
+    leadership: [
+        { role: "President", organization: "Creator Club, Cerritos High School" },
+        { role: "Vice President", organization: "Chikara, Cerritos High School" },
+        { role: "Director of Publicity", organization: "Japanese National Honor Society (JNHS), Cerritos High School" },
+        { role: "Student State Representative", organization: "Be Strong, 2025 - Present" }
+    ],
     education: [
         {
             id: 3,
@@ -982,6 +988,10 @@ export const resumeData = {
             ]
         },
         membershipsAndExtracurriculars: [
+            {
+                organization: "Cerritos High School Clubs",
+                officeOrRole: "President, Creator Club; Vice President, Chikara; Director of Publicity, Japanese National Honor Society (JNHS)"
+            },
             {
                 organization: "PULSE Astrophysics Organization",
                 officeOrRole: "Appointed Regional Director",
