@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import Loader from './Loader';
 
 // Where each chapter starts and ends along the scroll.
 const CHAPTERS = [
@@ -9,12 +10,18 @@ const CHAPTERS = [
   [0.74, 0.93],
 ];
 
+// The loading screen shows once per visit; after that the files are cached.
+let hasLoaded = false;
+
 export default function FlightStage() {
   const wrap = useRef(null);
   const canvas = useRef(null);
   const readout = useRef(null);
   const [chapter, setChapter] = useState(0);
   const [ready, setReady] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [loading, setLoading] = useState(!hasLoaded);
+  const finish = useCallback(() => { hasLoaded = true; setLoading(false); }, []);
 
   useEffect(() => {
     let flight;
@@ -33,13 +40,14 @@ export default function FlightStage() {
         if (gone) return;
         flight = createFlight(canvas.current, {
           reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-          onReady: () => setReady(true),
+          onProgress: (v) => setProgress(0.05 + v * 0.94),
+          onReady: () => { setProgress(1); setReady(true); },
         });
         seen.observe(wrap.current);
         onScroll();
       })
       // No WebGL or a failed download: the still Milky Way behind the canvas carries the page.
-      .catch((err) => console.warn('3D scene unavailable', err));
+      .catch((err) => { console.warn('3D scene unavailable', err); setProgress(1); });
     window.addEventListener('scroll', onScroll, { passive: true });
     const raf = requestAnimationFrame(onScroll);
     return () => {
@@ -54,6 +62,8 @@ export default function FlightStage() {
   const cls = (i, name) => `chapter ${name} ${chapter === i ? 'on' : ''}`;
 
   return (
+    <>
+    {loading && <Loader progress={progress} onDone={finish} />}
     <section className="flight" ref={wrap} aria-label="Introduction">
       <div className="stage">
         <canvas ref={canvas} className={ready ? 'ready' : ''} aria-hidden="true" />
@@ -61,6 +71,10 @@ export default function FlightStage() {
         <div className={cls(0, 'low-left')}>
           <h1>I build things that have to obey physics.</h1>
           <p>I’m Krish, a high school student in Los Angeles working on black holes, flight models and machine learning.</p>
+          <p className="buttons">
+            <Link className="button" to="/projects/16">See the black hole simulator</Link>
+            <a className="button quiet" href="#contact">Get in touch</a>
+          </p>
         </div>
 
         <div className={cls(1, 'mid-left')}>
@@ -84,5 +98,6 @@ export default function FlightStage() {
         </p>
       </div>
     </section>
+    </>
   );
 }

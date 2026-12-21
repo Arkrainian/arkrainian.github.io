@@ -19,7 +19,7 @@ export default function Video({ id, title }) {
   }
   return (
     <button className="video" onClick={() => setPlaying(true)} aria-label={`Play video: ${title}`}>
-      <Thumb id={id} />
+      <Thumb id={id} alt={`Still from ${title}`} />
       <span className="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" /></svg></span>
     </button>
   );

@@ -133,7 +133,31 @@ function burner(x, y, z, r, len) {
   return m;
 }
 
-export function createFlight(canvas, { reducedMotion = false, onReady } = {}) {
+// Sizes in bytes, so progress is right even when the server omits Content-Length.
+const FILES = { '/space/milky-way.webp': 1204504, '/models/f22.glb': 473488, '/models/su57.glb': 435420 };
+
+function downloader(onProgress) {
+  const got = {};
+  const total = Object.values(FILES).reduce((a, b) => a + b);
+  const report = () => onProgress?.(Object.values(got).reduce((a, b) => a + b, 0) / total);
+  return async (url) => {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`${url}: ${res.status}`);
+    const reader = res.body.getReader(), chunks = [];
+    let size = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      size += value.length;
+      got[url] = Math.min(size, FILES[url]);
+      report();
+    }
+    return new Blob(chunks);
+  };
+}
+
+export function createFlight(canvas, { reducedMotion = false, onProgress, onReady } = {}) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
@@ -171,19 +195,24 @@ export function createFlight(canvas, { reducedMotion = false, onReady } = {}) {
   const pointer = new Vector2(), drift = new Vector2();
 
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const download = downloader(onProgress);
+  const model = async (url) => loader.parseAsync(await (await download(url)).arrayBuffer(), '');
   const jobs = [
-    new TextureLoader().loadAsync('/space/milky-way.webp').then((t) => {
+    download('/space/milky-way.webp').then(async (blob) => {
+      const src = URL.createObjectURL(blob);
+      const t = await new TextureLoader().loadAsync(src);
+      URL.revokeObjectURL(src);
       t.wrapS = RepeatWrapping; t.minFilter = LinearFilter; t.generateMipmaps = false;
       u.uStars.value = t;
     }),
-    loader.loadAsync('/models/f22.glb').then(({ scene }) => {
+    model('/models/f22.glb').then(({ scene }) => {
       const { outer } = normalise(scene, { rotation: [0, Math.PI, 0] });
       scene.traverse((o) => { if (o.isMesh) { o.material.envMapIntensity = 1.35; if (o.material.map) o.material.color.setRGB(0.80, 0.83, 0.88); if (o.material.map) o.material.map.colorSpace = SRGBColorSpace; } });
       jets.f22 = new Group().add(outer);
       [-0.036, 0.036].forEach((x) => { const b = burner(x, 0.0, 0.40, 0.026, 0.42); burners.push(b); jets.f22.add(b); });
       air.add(jets.f22);
     }),
-    loader.loadAsync('/models/su57.glb').then(({ scene }) => {
+    model('/models/su57.glb').then(({ scene }) => {
       const { outer } = normalise(scene, { rotation: [0, Math.PI, 0] });
       paintSu57(outer);
       jets.su57 = new Group().add(outer);
@@ -212,7 +241,7 @@ export function createFlight(canvas, { reducedMotion = false, onReady } = {}) {
     const tall = cam.aspect < 0.9;
     // On a phone the copy sits below, so the aircraft flies in the upper half.
     const on = Math.abs(x) < 0.9;
-    jet.position.set(x * halfW * (tall && on ? 0.15 : 1), (y + (tall ? 0.3 : 0)) * halfH, 0);
+    jet.position.set(x * halfW * (tall && on ? 0.15 : 1), (y + (tall ? 0.3 + 0.24 * (1 - smoothstep(p, 0, 0.2)) : 0)) * halfH, 0);
     jet.scale.setScalar(s * clamp(cam.aspect / 1.5, tall ? 0.44 : 0.62, 1.15));
     const sway = reducedMotion ? 0 : 1;
     jet.rotation.set(

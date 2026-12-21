@@ -1,5 +1,6 @@
-import { Link, Navigate, useParams } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { Link, useParams } from 'react-router-dom';
+import Crumbs from '../Crumbs';
+import { NotFound } from './Simple';
 import Video from '../Video';
 import { paragraphs, work } from '../../data/work';
 
@@ -13,13 +14,13 @@ const LINKS = [
 export default function ProjectDetail() {
   const { id } = useParams();
   const i = work.findIndex((p) => String(p.id) === id);
-  if (i < 0) return <Navigate to="/projects" replace />;
+  if (i < 0) return <NotFound />;
   const p = work[i];
   const next = work[(i + 1) % work.length];
 
   return (
     <article className="page" key={p.id}>
-      <Helmet><title>{`${p.name}, Krish’s Domain`}</title></Helmet>
+      <Crumbs />
       <h1>{p.name}</h1>
       <p className="lead">{p.description}</p>
       {p.video && <Video id={p.video} title={p.title} />}
@@ -34,7 +35,13 @@ export default function ProjectDetail() {
             ))}
           </p>
         </div>
-        <div className="prose">{paragraphs(p.details).map((t) => <p key={t.slice(0, 40)}>{t}</p>)}</div>
+        <div className="prose">
+          {p.study
+            ? p.study.map(([heading, text]) => (
+              <section key={heading}><h2>{heading}</h2>{paragraphs(text).map((t) => <p key={t.slice(0, 40)}>{t}</p>)}</section>
+            ))
+            : paragraphs(p.details).map((t) => <p key={t.slice(0, 40)}>{t}</p>)}
+        </div>
       </div>
       <Link className="next" to={`/projects/${next.id}`}><span>Next project</span>{next.name}</Link>
     </article>

@@ -7,16 +7,6 @@ import imgDataAnalytics from '../img/Screenshot 2026-02-22 185925.png';
 import imgAIML from '../img/Screenshot 2026-02-22 185929.png';
 import imgBeStrong from '../img/Screenshot 2026-02-22 185935.png';
 import imgIDTechLogo from '../img/img_logo_horizontalnotag_thumb_1_959ffd7b0b.jpg';
-import img1 from '../img/img1.png';
-import img2 from '../img/img2.png';
-import img3 from '../img/img3.png';
-import img4 from '../img/img4.png';
-import img5 from '../img/img5.png';
-import img6 from '../img/img6.png';
-import img8 from '../img/img8.png';
-import img9 from '../img/img9.png';
-import img10 from '../img/img10.png';
-import img11 from '../img/img11.png';
 import imgUCIHall from '../img/uci_hall.jpg';
 import imgCerritosHigh from '../img/cerritos_high.jpg';
 
@@ -268,6 +258,12 @@ export const resumeData = {
             title: "Singularity: Black Hole Simulator",
             description: "A C++ and CUDA simulator that computes how light travels through curved spacetime around a black hole.",
             details: "Singularity integrates the null geodesic equation for every pixel with RK4 and curvature-adaptive steps. The bent light, the shadow, the Einstein ring and the lensed accretion disk are all direct output of that integration, not a screen-space effect.\n\nIt began as a single Schwarzschild black hole. It now has a rotating Kerr mode with frame dragging and an ergosphere, approximate binary black holes, tidal disruption of stars and planets, and a star map of about 35 real stars, black holes and galaxies at their real distances. You can also fly a ship through all of it, falling under the exact general-relativistic acceleration.\n\nThe GPU path is a CUDA port that shares its numerical core with the CPU version and is checked against it. The project has 201 automated checks against known closed-form results and published data. Where something is an approximation, such as lensing in binary mode, the app says so.",
+            study: [
+                ["The problem", "Most black hole visuals bend a finished picture with a shader. They look right without being right. I wanted the shadow, the Einstein ring and the lensed disk to come out of the equations by themselves."],
+                ["What I built", "Singularity integrates the null geodesic equation for every pixel, with RK4 and steps that shrink where spacetime curves more. It began with one Schwarzschild black hole. It now has a rotating Kerr mode with frame dragging, approximate binary black holes, tidal disruption of stars and planets, and a star map of about 35 real objects at their real distances.\n\nThe GPU version is a CUDA port that shares its numerical core with the CPU version, so the two can be compared directly. You can also fly a ship through all of it, falling under the exact general-relativistic acceleration."],
+                ["How I know it works", "201 automated checks compare it with closed-form results and published data, and all of them pass. One example is the critical impact parameter, the line between light that escapes and light that is captured. Two independent calculations agree on 5.196152423, matching to at least nine significant figures."],
+                ["Where it approximates", "No exact solution exists for two black holes orbiting each other, so lensing in binary mode is an approximation. The app says so on screen, as it does wherever a visual is a stand-in."]
+            ],
             tech: ["C++", "CUDA", "OpenGL", "General relativity", "Numerical methods"],
             media: {
                 type: "video",
@@ -284,6 +280,12 @@ export const resumeData = {
             title: "Su-57 Flight Model",
             description: "A Su-57 simulation in Roblox flown by equations of motion instead of arcade forces.",
             details: "Drag is quadratic, with a coefficient that changes with angle of attack and speed, so hard turns cost energy the way they do in a real aircraft. Mass and inertia are tuned for a heavy fifth-generation fighter, which rewards smooth flying.\n\nThrust, lift and drag come from polynomial regression fits, which keeps the forces continuous from low speed through transonic. Thrust vectoring splits engine thrust into linear force and torque, so the jet can keep manoeuvring past the stall like the Su-57 does at airshows.\n\nThe canyon setting is inspired by Monument Valley and the pacing by Top Gun: Maverick.",
+            study: [
+                ["The problem", "Arcade flight pushes the plane wherever you point it. I wanted a jet that has to manage its energy, where a hard turn costs speed you then have to earn back."],
+                ["What I built", "Drag is quadratic, with a coefficient that changes with angle of attack and speed. Mass and inertia are tuned for a heavy fifth-generation fighter. Thrust, lift and drag come from polynomial regression fits to test data, which keeps the forces continuous from low speed through transonic."],
+                ["Past the stall", "Thrust vectoring splits engine thrust into linear force and torque, so the jet can keep manoeuvring after the wings give up, like the real Su-57 does at airshows."],
+                ["The result", "Every force is integrated each frame, with safeguards for numerical stability. The canyon setting is inspired by Monument Valley and the pacing by Top Gun: Maverick."]
+            ],
             tech: ["Luau", "Roblox Studio", "Aerodynamics", "Regression"],
             media: {
                 type: "video",

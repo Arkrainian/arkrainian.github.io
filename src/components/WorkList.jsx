@@ -9,7 +9,7 @@ export default function WorkList({ items }) {
           <Link to={`/projects/${p.id}`}>
             <span className="work-name">{p.name}</span>
             <span className="work-line">{p.line}</span>
-            <span className="work-thumb">{p.video && <Thumb id={p.video} />}</span>
+            <span className="work-thumb">{p.video && <Thumb id={p.video} alt={`Still from the ${p.name} video`} />}</span>
           </Link>
         </li>
       ))}

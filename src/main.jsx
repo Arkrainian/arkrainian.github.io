@@ -1,17 +1,19 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { HashRouter } from 'react-router-dom'
-import { HelmetProvider } from 'react-helmet-async'
+import { BrowserRouter } from 'react-router-dom'
 import '@fontsource-variable/archivo/wdth.css'
 import './index.css'
 import App from './App.jsx'
 
+// The site used to live at /#/page. Send those old links to /page.
+const oldPath = () => (window.location.hash.startsWith('#/') ? window.location.hash.slice(1) : null)
+if (oldPath()) window.history.replaceState(null, '', oldPath())
+window.addEventListener('hashchange', () => { if (oldPath()) window.location.replace(oldPath()) })
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <HelmetProvider>
-      <HashRouter>
-        <App />
-      </HashRouter>
-    </HelmetProvider>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </StrictMode>,
 )

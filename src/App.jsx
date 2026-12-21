@@ -6,6 +6,7 @@ import Projects from './components/pages/Projects';
 import ProjectDetail from './components/pages/ProjectDetail';
 import Record from './components/pages/Record';
 import ResumePage from './components/pages/ResumePage';
+import { ContactPage, NotFound, Privacy, Thanks } from './components/pages/Simple';
 
 const AuthShell = lazy(() => import('./components/admin/AuthShell'));
 const AdminLayout = lazy(() => import('./components/admin/AdminLayout'));
@@ -37,10 +38,13 @@ export default function App() {
           {SECTIONS.map((section) => (
             <Route key={section} path={`/${section}`} element={<Navigate to="/record" replace state={{ section }} />} />
           ))}
-          <Route path="/contact" element={<div className="page-contact" />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/thanks" element={<Thanks />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/about" element={<Navigate to="/" replace />} />
           <Route path="/resume" element={<ResumePage />} />
           <Route path="/resume-2" element={<ResumePage version={2} />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </Suspense>

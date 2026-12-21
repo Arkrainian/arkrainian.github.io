@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import FlightStage from '../FlightStage';
+import Faq from '../Faq';
 import Video from '../Video';
 import WorkList from '../WorkList';
 import { work } from '../../data/work';
@@ -21,7 +21,6 @@ const roles = [
 export default function Home() {
   return (
     <>
-      <Helmet><title>Krish’s Domain</title></Helmet>
       <FlightStage />
 
       <section className="singularity">
@@ -40,7 +39,7 @@ export default function Home() {
             <p>The black hole you just fell into runs on the same light-bending equation, live in your browser.</p>
             <p className="buttons">
               <a className="button" href="https://github.com/Arkrainian/BlackHoleProject" target="_blank" rel="noreferrer">Source on GitHub</a>
-              <Link className="button quiet" to="/projects/16">Read about the project</Link>
+              <Link className="button quiet" to="/projects/16">Read the case study</Link>
             </p>
           </div>
         </div>
@@ -67,6 +66,8 @@ export default function Home() {
           <p><Link className="button" to="/record">See the full record and {resumeData.awards.length} awards</Link></p>
         </div>
       </section>
+
+      <Faq />
     </>
   );
 }
