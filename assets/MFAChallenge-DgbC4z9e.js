@@ -1,0 +1,13 @@
+import{r as o,j as e}from"./index-CMoMR0ky.js";import{u,s as h}from"./AuthContext-cu3-41qs.js";import{m as f,C as x}from"./proxy-Bzo0GKYC.js";import{S as y}from"./shield-check-B8ClbW39.js";const S=()=>{const[r,m]=o.useState(""),[i,n]=o.useState(""),[s,l]=o.useState(!1),{verifyOTP:g}=u(),p=async t=>{t.preventDefault(),l(!0),n("");try{const{data:a,error:c}=await h.auth.mfa.listFactors();if(c)throw c;const d=a.totp[0];if(!d)throw new Error("No MFA factor found");await g(d.id,r),navigate("/admin")}catch(a){n(a.message)}finally{l(!1)}};return e.jsxs("div",{className:"login-container",children:[e.jsxs(f.div,{initial:{opacity:0,scale:.95},animate:{opacity:1,scale:1},className:"login-card glass-panel",children:[e.jsxs("div",{className:"login-header",children:[e.jsx(y,{className:"login-icon",size:32}),e.jsx("h2",{children:"Two-Factor Auth"}),e.jsx("p",{children:"Enter the 6-digit code from your authenticator app"})]}),e.jsxs("form",{onSubmit:p,className:"login-form",children:[e.jsx("div",{className:"input-group",children:e.jsx("input",{type:"text",placeholder:"000000",maxLength:6,value:r,onChange:t=>m(t.target.value.replace(/[^0-9]/g,"")),style:{textAlign:"center",fontSize:"2rem",letterSpacing:"0.5rem"},required:!0,autoFocus:!0})}),i&&e.jsxs("div",{className:"error-message",children:[e.jsx(x,{size:16}),e.jsx("span",{children:i})]}),e.jsx("button",{type:"submit",className:"btn btn-primary glow-on-hover",disabled:s||r.length!==6,children:s?"Verifying...":"Unlock Dashboard"})]})]}),e.jsx("style",{children:`
+        /* Reusing styles from Login or shared CSS */
+        .login-container { display: flex; align-items: center; justify-content: center; min-height: 80vh; padding: 2rem; }
+        .login-card { width: 100%; max-width: 400px; padding: 2.5rem; text-align: center; }
+        .login-header { margin-bottom: 2rem; }
+        .login-icon { color: var(--accent-primary); margin-bottom: 1rem; }
+        .login-header h2 { font-family: var(--font-display); font-size: 1.75rem; margin-bottom: 0.5rem; }
+        .login-header p { color: var(--text-secondary); font-size: 0.9rem; }
+        .login-form { display: flex; flex-direction: column; gap: 1.5rem; }
+        .input-group input { padding: 1rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; color: white; width: 100%; }
+        .input-group input:focus { outline: none; border-color: var(--accent-primary); }
+        .error-message { display: flex; align-items: center; gap: 0.5rem; color: #ef4444; background: rgba(239, 68, 68, 0.1); padding: 0.75rem; border-radius: 8px; font-size: 0.85rem; text-align: left; }
+      `})]})};export{S as default};
