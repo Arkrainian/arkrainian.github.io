@@ -70,7 +70,7 @@ export default function Contact() {
         PAK FA model by <a href="https://sketchfab.com/3d-models/245cebbc76e34a9d8b77e81a54d9cdf1">jratanatharathorn</a>,
         both <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, compressed, the Su-57 repainted. SR-71 rendered from a model by <a href="https://sketchfab.com/3d-models/68038c36f48a40b9a769331abcd822c1">pablogcg05</a>, CC BY 4.0.
         Milky Way by <a href="https://www.eso.org/public/images/eso0932a/">ESO/S. Brunier</a>, CC BY 4.0.
-        F-22 photos by the <a href="https://commons.wikimedia.org/wiki/File:A_U.S._Air_Force_F-22_Raptor_banks_left_causing_vapor_contrails_(32517126414).jpg">US Air Force</a> (<a href="https://commons.wikimedia.org/wiki/File:F-22_Raptor_Ignites_the_Sky_at_NAS_Oceana_(9373690).jpg">2</a>) and <a href="https://commons.wikimedia.org/wiki/File:F-22A_Raptor_9_vapor_cone_(37013206305).jpg">Tyler Brenot</a>, public domain.
+        F-22 photos by the <a href="https://commons.wikimedia.org/wiki/File:A_U.S._Air_Force_F-22_Raptor_banks_left_causing_vapor_contrails_(32517126414).jpg">US Air Force</a> (<a href="https://commons.wikimedia.org/wiki/File:F-22_Raptor_Ignites_the_Sky_at_NAS_Oceana_(9373690).jpg">2</a>, <a href="https://commons.wikimedia.org/wiki/File:F-22_Raptor_Captivates_Crowds_at_Cold_Lake_Airshow_(9876675).jpg">3</a>) and <a href="https://commons.wikimedia.org/wiki/File:F-22A_Raptor_9_vapor_cone_(37013206305).jpg">Tyler Brenot</a>, public domain.
         Su-57 photo by <a href="https://commons.wikimedia.org/wiki/File:PAK_FA_Prandtl_Glauert_singularity.jpg">Rulexip</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
       </p>
     </footer>

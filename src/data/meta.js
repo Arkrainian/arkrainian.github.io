@@ -1,3 +1,4 @@
+import { resumeData } from './resumeData';
 import { work } from './work';
 
 export const SITE = 'https://arkrainian.github.io';
@@ -31,6 +32,14 @@ export function metaFor(pathname) {
       crumbs: [['Home', '/'], ['Work', '/projects'], [project.name, path]],
     };
   }
+  const role = resumeData.leadership.find((r) => path === `/leadership/${r.slug}`);
+  if (role) {
+    return {
+      path, url, image, name: role.name, title: `${role.name} | ${SITE_NAME}`,
+      description: `${role.role}${role.place === role.name ? '' : `, ${role.place}`}. ${role.line}.`,
+      crumbs: [['Home', '/'], ['Record', '/record'], [role.name, path]],
+    };
+  }
   const [name, description, noindex = false] = ROUTES[path] ?? ['Page not found', 'This page does not exist.', true];
   return {
     path, url, image, name, description, noindex,
@@ -39,7 +48,7 @@ export function metaFor(pathname) {
   };
 }
 
-export const allRoutes = [...Object.keys(ROUTES), ...work.map((p) => `/projects/${p.id}`)];
+export const allRoutes = [...Object.keys(ROUTES), ...work.map((p) => `/projects/${p.id}`), ...resumeData.leadership.map((r) => `/leadership/${r.slug}`)];
 
 export function schemaFor(meta) {
   const person = {

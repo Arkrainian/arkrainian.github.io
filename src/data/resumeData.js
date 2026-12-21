@@ -103,10 +103,42 @@ export const resumeData = {
         }
     ],
     leadership: [
-        { role: "President", organization: "Creator Club, Cerritos High School" },
-        { role: "Vice President", organization: "Chikara, Cerritos High School" },
-        { role: "Director of Publicity", organization: "Japanese National Honor Society (JNHS), Cerritos High School" },
-        { role: "Student State Representative", organization: "Be Strong, 2025 - Present" }
+        {
+            slug: "creator-club", name: "Creator Club", role: "President", place: "Cerritos High School",
+            line: "Helping students make and grow their own social media content",
+            about: [
+                ["What the club does", "Creator Club helps students turn an idea into something they can post. That covers the whole path: finding a topic, planning and filming it, editing, and writing the title, thumbnail or caption that gets someone to stop and look. It is for people starting from nothing as much as for people who already have a channel."],
+                ["What I do", "As president I lead the club and set its direction. I help members work out what they want to make, give feedback on what they have made, and help when someone is stuck on the technical side."],
+                ["What I bring to it", "I run my own YouTube channel, Acrowbatics100, where I publish my simulations and projects, and I worked as a graphic design intern at LA Metro. I try to pass on what I learned from both."]
+            ]
+        },
+        {
+            slug: "chikara", name: "Chikara", role: "Vice President", place: "Cerritos High School",
+            line: "Connecting students with Japanese language and culture",
+            about: [
+                ["What the club does", "Chikara helps students connect with Japan: its language, its culture and the other people at school who care about them. You don’t need to speak Japanese or have a Japanese background. Being curious is enough."],
+                ["What I do", "As vice president I work with the president to run the club, and step in to lead when needed. A big part of the role is making sure new members feel welcome and have someone to talk to."],
+                ["Why it matters to me", "A culture is easier to understand through people than through a textbook. Chikara gives students a relaxed place to start."]
+            ]
+        },
+        {
+            slug: "jnhs", name: "Japanese National Honor Society", role: "Director of Publicity", place: "Cerritos High School",
+            line: "Reinforcing what students learn about Japanese traditions",
+            about: [
+                ["What the society does", "The Japanese National Honor Society (JNHS) recognises students who do well in Japanese. Our chapter also reinforces the traditions behind the language, so that what people learn in class stays with them outside it."],
+                ["What I do", "As director of publicity I get the word out. I let students know what the society is doing and how to take part, and I present it in a way that makes them want to come."],
+                ["How it connects", "Good publicity here means explaining a tradition clearly and respectfully in very little space. It draws on the same design skills I used at LA Metro."]
+            ]
+        },
+        {
+            slug: "be-strong", name: "Be Strong", role: "Student State Representative", place: "Be Strong", period: "2025 to now",
+            line: "Speaking up for student mental health and against bullying",
+            about: [
+                ["What Be Strong does", "Be Strong works to build resilience, promote inclusion and prevent bullying among students."],
+                ["What I do", "I was appointed a Student State Representative on September 22, 2025. I advocate for mental health awareness, including regular check-ins, so that asking someone how they are really doing becomes normal. I also encourage students to look out for each other and include people who are being left out."],
+                ["What a check-in is", "It is a simple, honest conversation about how someone is coping, before things get serious. I’m a student, not a counsellor, so part of the job is helping people reach a trusted adult or a professional when they need one."]
+            ]
+        }
     ],
     education: [
         {

@@ -134,7 +134,9 @@ p { max-width: 62ch; text-wrap: pretty; }
 .work-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
 .roles { list-style: none; }
-.roles li { display: grid; grid-template-columns: 1.1fr 1fr 11rem; gap: 2rem; align-items: baseline; padding: 1.15rem 0; border-top: 1px solid rgb(255 255 255 / 0.28); }
+.roles li { border-top: 1px solid rgb(255 255 255 / 0.28); }
+.roles a { display: grid; grid-template-columns: 1.1fr 1fr 11rem; gap: 2rem; align-items: baseline; padding: 1.15rem 0; transition: background-color 0.2s, color 0.2s, padding 0.3s; }
+.roles a:hover, .role-links a:hover { background: var(--cloud); color: #05080c; padding-inline: 1.25rem; }
 .roles strong { font-size: clamp(1.3rem, 2.2vw, 2rem); font-weight: 560; font-stretch: 112%; letter-spacing: -0.025em; line-height: 1.1; }
 
 /* Inner pages */
@@ -142,7 +144,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .page > h1 { margin-bottom: clamp(1.5rem, 4vw, 3rem); }
 .page > .lead { margin-bottom: 2.5rem; }
 /* Record climbs from storm cloud to space; the résumé sits in high white cloud */
-.climb, .cloud { position: relative; isolation: isolate; }
+.climb, .cloud, .role { position: relative; isolation: isolate; }
 .backdrop { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; height: min(100svh, 62.5vw); object-fit: cover; mask-image: linear-gradient(#000 58%, transparent); }
 .climb { padding-top: min(72svh, 45vw); background: linear-gradient(#64666f, #595d6b min(100svh, 62.5vw), #2a3346 48%, #0b1220 76%, #000); }
 .climb::after { content: ''; position: absolute; inset: 50% 0 0; z-index: -1; background: url('/space/milky-way.webp') 20% 0 / 130rem; mix-blend-mode: screen; opacity: 0.8; mask-image: linear-gradient(transparent, #000 70%); }
@@ -179,6 +181,18 @@ p { max-width: 62ch; text-wrap: pretty; }
 .record .skills summary { flex-wrap: wrap; gap: 0.5rem 1rem; padding: 0.6rem 0; }
 .skills summary::after { content: ''; width: 100%; height: 4px; background: linear-gradient(var(--ember), var(--ember)) 0 0 / calc(var(--level) * 100%) 100% no-repeat rgb(255 255 255 / 0.2); }
 
+/* Leadership: rows on the record, and a page for each role */
+.role-links { list-style: none; }
+.role-links li { border-bottom: 1px solid rgb(255 255 255 / 0.28); }
+.role-links li:first-child { border-top: 1px solid rgb(255 255 255 / 0.28); }
+.role-links a { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1.5rem; padding: 1rem 0; transition: background-color 0.2s, color 0.2s, padding 0.3s; }
+.role-links strong { font-size: 1.375rem; font-weight: 560; font-stretch: 108%; letter-spacing: -0.015em; line-height: 1.2; }
+.role-links .meta { grid-column: 1 / -1; }
+.role-links a:hover .meta { color: inherit; }
+.role { padding-top: min(60svh, 40vw); background: linear-gradient(#4a78ab, #1f4a80 min(100svh, 62.5vw), #0c1d38 80%, #000); }
+.role .backdrop { mask-image: linear-gradient(#000 45%, transparent); }
+.role h1, .role .lead, .role .crumbs { text-shadow: 0 0 2rem rgb(8 24 48 / 0.75); }
+
 /* Contact */
 .contact { position: relative; padding: clamp(6rem, 24vh, 14rem) var(--gutter) 2rem; background: linear-gradient(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.72)), #000 url('/space/milky-way.webp') 50% 50% / cover; }
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 7vw, 8rem); }
@@ -205,6 +219,9 @@ p { max-width: 62ch; text-wrap: pretty; }
   .bar nav { gap: 1.25rem; font-size: 0.9375rem; }
   .backdrop { height: 70svh; object-position: 26% 50%; }
   .climb { padding-top: 58svh; }
+  .role { padding-top: 48svh; }
+  .role .backdrop { object-position: 42% 50%; }
+  .role-links a { grid-template-columns: 1fr; }
   .cloud > h1 { margin-bottom: 34svh; }
   .flight { height: 520svh; }
   .mid-left, .mid-right { left: 0; right: auto; width: 100%; bottom: 9vh; }
@@ -218,7 +235,7 @@ p { max-width: 62ch; text-wrap: pretty; }
   .work-list a { grid-template-columns: 1fr 7rem; gap: 0.3rem 1rem; }
   .work-list .work-line { grid-column: 1; }
   .work-list .work-thumb { grid-column: 2; grid-row: 1 / 3; }
-  .roles li { grid-template-columns: 1fr auto; gap: 0.2rem 1rem; }
+  .roles a { grid-template-columns: 1fr auto; gap: 0.2rem 1rem; }
   .roles strong { grid-column: 1 / -1; }
   .play { width: 3.25rem; inset: auto auto 0.75rem 0.75rem; }
 }

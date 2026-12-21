@@ -11,13 +11,12 @@ import su57 from '../../img/jets/su57-iridescent.webp';
 const pick = (ids) => ids.map((id) => work.find((p) => p.id === id));
 
 const roles = [
-  ['PULSE Astrophysics', 'Regional Director', '2026 to now'],
-  ['Cerritos High School', 'President of Creator Club, Vice President of Chikara, JNHS Director of Publicity', ''],
-  ['Be Strong', 'Student State Representative', '2025 to now'],
-  ['LA Metro', 'Graphic design intern', '2026'],
-  ['UC Irvine ICS Summer Academy', 'Two capstone awards', '2025'],
-  ['CyberPatriot', 'Gold tier, semifinalist', '2026'],
-  ['Freelance', 'Game and physics developer', '2023 to now'],
+  ['PULSE Astrophysics', 'Regional Director', '2026 to now', 'experience'],
+  ...resumeData.leadership.map((r) => [r.name, r.role, r.period ?? r.place, `/leadership/${r.slug}`]),
+  ['LA Metro', 'Graphic design intern', '2026', 'experience'],
+  ['UC Irvine ICS Summer Academy', 'Two capstone awards', '2025', 'education'],
+  ['CyberPatriot', 'Gold tier, semifinalist', '2026', 'awards'],
+  ['Freelance', 'Game and physics developer', '2023 to now', 'experience'],
 ];
 
 export default function Home() {
@@ -59,10 +58,14 @@ export default function Home() {
       <section className="sky cobalt">
         <img className="sky-photo" src={su57} alt="A Su-57 seen from below against deep blue sky, trailing orange and violet vapour" loading="lazy" />
         <div className="sky-body">
-          <h2>Experience</h2>
+          <h2>Experience and leadership</h2>
           <ul className="roles">
-            {roles.map(([org, role, when]) => (
-              <li key={org}><strong>{org}</strong><span>{role}</span><span>{when}</span></li>
+            {roles.map(([org, role, when, to]) => (
+              <li key={org}>
+                <Link to={to.startsWith('/') ? to : '/record'} state={to.startsWith('/') ? null : { section: to }}>
+                  <strong>{org}</strong><span>{role}</span><span>{when}</span>
+                </Link>
+              </li>
             ))}
           </ul>
           <p><Link className="button" to="/record">See the full record and {resumeData.awards.length} awards</Link></p>

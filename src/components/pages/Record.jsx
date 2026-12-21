@@ -33,14 +33,17 @@ export default function Record() {
 
       <section id="leadership" className="record">
         <h2>Leadership</h2>
-        <div>
-          {leadership.map((l) => (
-            <article key={l.organization}>
-              <h3>{l.role}</h3>
-              <p className="meta">{l.organization}</p>
-            </article>
+        <ul className="role-links">
+          {leadership.map((r) => (
+            <li key={r.slug}>
+              <Link to={`/leadership/${r.slug}`}>
+                <strong>{r.name}</strong>
+                <span>{r.role}</span>
+                <span className="meta">{r.line}</span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section id="education" className="record">

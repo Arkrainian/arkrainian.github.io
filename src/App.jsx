@@ -5,6 +5,7 @@ import Home from './components/pages/Home';
 import Projects from './components/pages/Projects';
 import ProjectDetail from './components/pages/ProjectDetail';
 import Record from './components/pages/Record';
+import RoleDetail from './components/pages/RoleDetail';
 import ResumePage from './components/pages/ResumePage';
 import { ContactPage, NotFound, Privacy, Thanks } from './components/pages/Simple';
 
@@ -15,7 +16,7 @@ const Login = lazy(() => import('./components/admin/Login'));
 const MFAChallenge = lazy(() => import('./components/admin/MFAChallenge'));
 
 // Pages from the old site, now sections of the record.
-const SECTIONS = ['experience', 'education', 'awards', 'skills'];
+const SECTIONS = ['experience', 'leadership', 'education', 'awards', 'skills'];
 
 export default function App() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:id" element={<ProjectDetail />} />
           <Route path="/record" element={<Record />} />
+          <Route path="/leadership/:slug" element={<RoleDetail />} />
           {SECTIONS.map((section) => (
             <Route key={section} path={`/${section}`} element={<Navigate to="/record" replace state={{ section }} />} />
           ))}
