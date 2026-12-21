@@ -94,9 +94,6 @@ const Resume = ({ defaultVersion }) => {
             <strong>Print Setting:</strong> Paper Size: <strong>US Letter</strong> | Margins:{' '}
             <strong>None</strong> | Background Graphics: <strong>ON</strong>
           </p>
-          <p className="privacy-compliance-note">
-            ✓ Includes all 8 required sections (Name, Research & Work Experience, Academic Experience, Honors & Awards, Skills & Certifications / Computer Competencies, Memberships & Extracurriculars with offices & dates, Hobbies & Interests, Volunteerism) and omits all personal/demographic information.
-          </p>
         </div>
       </div>
 

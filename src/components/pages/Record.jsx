@@ -1,0 +1,70 @@
+import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
+import { resumeData } from '../../data/resumeData';
+
+const { experience, education, awards, secondResumeData } = resumeData;
+const { computerCompetencies } = secondResumeData.skillsAndCertifications;
+
+export default function Record() {
+  return (
+    <div className="page cobalt">
+      <Helmet><title>Krish: experience, education and awards</title></Helmet>
+      <h1>Record</h1>
+
+      <section id="experience" className="record">
+        <h2>Experience</h2>
+        <div>
+          {experience.map((job) => (
+            <article key={job.id}>
+              <h3>{job.role}</h3>
+              <p className="meta">{job.company}, {job.period}</p>
+              <ul>{job.description.map((d) => <li key={d}>{d}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="education" className="record">
+        <h2>Education</h2>
+        <div>
+          {education.map((s) => (
+            <article key={s.id}>
+              <h3>{s.school}</h3>
+              <p className="meta">{s.degree}, {s.year}</p>
+              <p>{s.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="awards" className="record">
+        <h2>Awards</h2>
+        <div>
+          {awards.map((a) => {
+            const images = a.details?.media?.filter((m) => m.type === 'image') ?? [];
+            return (
+              <details key={a.id}>
+                <summary><span>{a.title}</span><span className="meta">{a.year}</span></summary>
+                <p>{a.details?.text ?? a.description}</p>
+                {images.map((m) => <img key={m.url} src={m.url} alt={`Certificate or photo for ${a.title}`} loading="lazy" />)}
+              </details>
+            );
+          })}
+        </div>
+      </section>
+
+      <section id="skills" className="record">
+        <h2>Tools</h2>
+        <div>
+          {computerCompetencies.map((c) => (
+            <article key={c.category}>
+              <h3>{c.category}</h3>
+              <p>{c.items}</p>
+            </article>
+          ))}
+          <p><Link className="button" to="/resume">Open the printable résumé</Link></p>
+        </div>
+      </section>
+    </div>
+  );
+}

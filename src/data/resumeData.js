@@ -17,8 +17,6 @@ import img8 from '../img/img8.png';
 import img9 from '../img/img9.png';
 import img10 from '../img/img10.png';
 import img11 from '../img/img11.png';
-import vidFreelance1 from '../img/freelance_vid1.mp4';
-import vidFreelance2 from '../img/freelance_vid2.mp4';
 import imgUCIHall from '../img/uci_hall.jpg';
 import imgCerritosHigh from '../img/cerritos_high.jpg';
 
@@ -265,6 +263,37 @@ export const resumeData = {
     ],
     projects: [
         {
+            id: 16,
+            order: -10,
+            title: "Singularity: Black Hole Simulator",
+            description: "A C++ and CUDA simulator that computes how light travels through curved spacetime around a black hole.",
+            details: "Singularity integrates the null geodesic equation for every pixel with RK4 and curvature-adaptive steps. The bent light, the shadow, the Einstein ring and the lensed accretion disk are all direct output of that integration, not a screen-space effect.\n\nIt began as a single Schwarzschild black hole. It now has a rotating Kerr mode with frame dragging and an ergosphere, approximate binary black holes, tidal disruption of stars and planets, and a star map of about 35 real stars, black holes and galaxies at their real distances. You can also fly a ship through all of it, falling under the exact general-relativistic acceleration.\n\nThe GPU path is a CUDA port that shares its numerical core with the CPU version and is checked against it. The project has 201 automated checks against known closed-form results and published data. Where something is an approximation, such as lensing in binary mode, the app says so.",
+            tech: ["C++", "CUDA", "OpenGL", "General relativity", "Numerical methods"],
+            media: {
+                type: "video",
+                url: "https://www.youtube.com/embed/m5SHL4VReW8"
+            },
+            links: {
+                video: "https://youtu.be/m5SHL4VReW8",
+                code: "https://github.com/Arkrainian/BlackHoleProject"
+            }
+        },
+        {
+            id: 17,
+            order: -5,
+            title: "Su-57 Flight Model",
+            description: "A Su-57 simulation in Roblox flown by equations of motion instead of arcade forces.",
+            details: "Drag is quadratic, with a coefficient that changes with angle of attack and speed, so hard turns cost energy the way they do in a real aircraft. Mass and inertia are tuned for a heavy fifth-generation fighter, which rewards smooth flying.\n\nThrust, lift and drag come from polynomial regression fits, which keeps the forces continuous from low speed through transonic. Thrust vectoring splits engine thrust into linear force and torque, so the jet can keep manoeuvring past the stall like the Su-57 does at airshows.\n\nThe canyon setting is inspired by Monument Valley and the pacing by Top Gun: Maverick.",
+            tech: ["Luau", "Roblox Studio", "Aerodynamics", "Regression"],
+            media: {
+                type: "video",
+                url: "https://www.youtube.com/embed/EmNeLbML1Z8"
+            },
+            links: {
+                video: "https://youtu.be/EmNeLbML1Z8"
+            }
+        },
+        {
             id: 2,
             order: -2,
             title: "Glioma Detection Capstone Project (UCI/ICS)",
@@ -442,12 +471,9 @@ export const resumeData = {
             order: 1000,
             title: "This Portfolio",
             description: "This is the portfolio I made.",
-            details: "My personal developer portfolio, designed to be fast, responsive, and visually stunning. Built with React and Vite for efficiency, it features immersive 3D background animations using Three.js and smooth scrolling effects with GSAP. The code is modular, well-documented, and fully customizable, serving as a hub for all my projects and skills.",
-            tech: ["Three.js", "GSAP", "React", "Node.js", "HTML", "CSS", "JS"],
-            media: {
-                type: "image",
-                url: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
-            },
+            details: "The black hole on the home page is ray traced in a fragment shader: every pixel integrates a light path through Schwarzschild spacetime and picks up Doppler and gravitational shift where it crosses the disk. The sky behind it is a real panorama of the Milky Way.\n\nThe F-22 and Su-57 are 3D models lit to match the disk. The site is built with React, Vite and Three.js.",
+            tech: ["Three.js", "GLSL", "React", "Vite"],
+            media: {},
             links: {
                 demo: "https://arkrainian.github.io",
                 code: "https://github.com/Arkrainian/arkrainian.github.io"

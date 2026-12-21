@@ -1,0 +1,88 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+
+// Where each chapter starts and ends along the scroll.
+const CHAPTERS = [
+  [-1, 0.1],
+  [0.2, 0.36],
+  [0.47, 0.63],
+  [0.74, 0.93],
+];
+
+export default function FlightStage() {
+  const wrap = useRef(null);
+  const canvas = useRef(null);
+  const readout = useRef(null);
+  const [chapter, setChapter] = useState(0);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let flight;
+    let gone = false;
+    const onScroll = () => {
+      const box = wrap.current.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -box.top / (box.height - window.innerHeight)));
+      setChapter(CHAPTERS.findIndex(([a, b]) => p >= a && p <= b));
+      flight?.setProgress(p);
+      if (flight) readout.current.textContent = flight.distanceAt(p).toFixed(1);
+    };
+    const seen = new IntersectionObserver(([e]) => flight?.setVisible(e.isIntersecting));
+
+    import('../scene/flight')
+      .then(({ createFlight }) => {
+        if (gone) return;
+        flight = createFlight(canvas.current, {
+          reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+          onReady: () => setReady(true),
+        });
+        seen.observe(wrap.current);
+        onScroll();
+      })
+      // No WebGL or a failed download: the still Milky Way behind the canvas carries the page.
+      .catch((err) => console.warn('3D scene unavailable', err));
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const raf = requestAnimationFrame(onScroll);
+    return () => {
+      gone = true;
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      seen.disconnect();
+      flight?.dispose();
+    };
+  }, []);
+
+  const cls = (i, name) => `chapter ${name} ${chapter === i ? 'on' : ''}`;
+
+  return (
+    <section className="flight" ref={wrap} aria-label="Introduction">
+      <div className="stage">
+        <canvas ref={canvas} className={ready ? 'ready' : ''} aria-hidden="true" />
+
+        <div className={cls(0, 'low-left')}>
+          <h1>Krish builds things that have to obey physics.</h1>
+          <p>Black holes, flight models and machine learning, by a high school student in Los Angeles.</p>
+        </div>
+
+        <div className={cls(1, 'mid-left')}>
+          <h2>It started with one question: how do things move?</h2>
+          <p>I began in Scratch at seven, moved to Python, then C++. Now I write physics engines, flight models and gravity solvers.</p>
+        </div>
+
+        <div className={cls(2, 'mid-right')}>
+          <h2>A Su-57 that pays for every hard turn.</h2>
+          <p>In my flight model, drag climbs with speed and angle of attack, so pulling too hard costs you energy. Thrust vectoring takes over past the stall.</p>
+          <Link className="button" to="/projects/17">See the flight model</Link>
+        </div>
+
+        <div className={cls(3, 'centre')}>
+          <h2 className="huge">Singularity</h2>
+          <p>My black hole simulator works out where light really goes, one ray at a time.</p>
+        </div>
+
+        <p className="readout" aria-hidden="true">
+          <span ref={readout}>21.0</span> Schwarzschild radii from the centre
+        </p>
+      </div>
+    </section>
+  );
+}
