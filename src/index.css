@@ -59,7 +59,10 @@ p { max-width: 62ch; text-wrap: pretty; }
 .bar.on-haze { color: #05080c; }
 .bar a { pointer-events: auto; text-shadow: 0 0 0.75rem rgb(0 0 0 / 0.55); }
 .bar.on-haze a { text-shadow: none; }
-.bar-name { font-size: 1.25rem; font-weight: 640; font-stretch: 122%; letter-spacing: -0.02em; }
+.bar-name { display: grid; font-size: 1.25rem; font-weight: 640; font-stretch: 116%; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; }
+.bar-name span { grid-area: 1 / 1; opacity: 0; transform: translateY(100%); }
+.bar-name .now { opacity: 1; transform: none; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s; }
+.bar-name .past { transform: translateY(-100%); transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s; }
 .bar nav { display: flex; gap: clamp(1rem, 2.4vw, 2.25rem); }
 .bar nav a { padding: 0.35rem 0; background: linear-gradient(currentColor, currentColor) left 100% / 0 1px no-repeat; transition: background-size 0.3s; }
 .bar nav a:hover, .bar nav a.active { background-size: 100% 1px; }
@@ -90,7 +93,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .chapter p { max-width: 40ch; font-size: 1.125rem; text-shadow: 0 0 1.5rem #000; }
 .chapter h1, .chapter h2 { text-shadow: 0 0 3rem rgb(0 0 0 / 0.6); }
 .low-left { left: 0; bottom: clamp(2rem, 6vh, 4.5rem); }
-.low-left h1 { max-width: 11.5em; }
+.low-left h1 { max-width: 7.6em; }
 .mid-left { left: 0; bottom: 16vh; width: min(46rem, 52%); }
 .mid-right { right: 0; bottom: 16vh; width: min(42rem, 48%); }
 .centre { inset: 0; place-content: center; justify-items: center; text-align: center; }
@@ -135,6 +138,16 @@ p { max-width: 62ch; text-wrap: pretty; }
 .page { min-height: 100svh; padding: clamp(8rem, 20vh, 12rem) var(--gutter) clamp(5rem, 14vh, 9rem); }
 .page > h1 { margin-bottom: clamp(1.5rem, 4vw, 3rem); }
 .page > .lead { margin-bottom: 2.5rem; }
+/* Record climbs from storm cloud to space; the résumé sits in high white cloud */
+.climb, .cloud { position: relative; isolation: isolate; }
+.backdrop { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; height: min(100svh, 62.5vw); object-fit: cover; mask-image: linear-gradient(#000 58%, transparent); }
+.climb { padding-top: min(72svh, 45vw); background: linear-gradient(#64666f, #595d6b min(100svh, 62.5vw), #2a3346 48%, #0b1220 76%, #000); }
+.climb::after { content: ''; position: absolute; inset: 50% 0 0; z-index: -1; background: url('/space/milky-way.webp') 20% 0 / 130rem; mix-blend-mode: screen; opacity: 0.8; mask-image: linear-gradient(transparent, #000 70%); }
+.climb > h1 { margin-left: 46%; font-size: clamp(3.5rem, 11vw, 11rem); }
+.cloud { background: linear-gradient(#cdd5da min(100svh, 62.5vw), #aebccb); }
+.cloud > h1 { margin-bottom: min(44svh, 32vw); }
+.cloud .btn-primary { background: #05080c; color: #fff; }
+.cloud .btn-primary:hover { background: var(--cobalt); }
 .page-contact { height: 5rem; }
 .detail { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(2rem, 6vw, 6rem); padding: clamp(2.5rem, 6vw, 5rem) 0; }
 .detail-side { display: grid; gap: 2rem; align-content: start; }
@@ -150,7 +163,7 @@ p { max-width: 62ch; text-wrap: pretty; }
 .record > div { display: grid; gap: 2.5rem; min-width: 0; }
 .record article { display: grid; gap: 0.5rem; }
 .record article ul { padding-left: 1.1rem; display: grid; gap: 0.35rem; max-width: 66ch; }
-.meta { color: #c3d2e8; }
+.meta { color: #d3dbe6; }
 #awards > div { gap: 0; }
 .record details { border-bottom: 1px solid rgb(255 255 255 / 0.28); }
 .record summary { display: flex; justify-content: space-between; gap: 1.5rem; padding: 1rem 0; font-size: 1.125rem; font-weight: 560; cursor: pointer; list-style: none; }
@@ -182,7 +195,12 @@ p { max-width: 62ch; text-wrap: pretty; }
 .btn-outline { background: transparent; border-color: currentColor; }
 
 @media (max-width: 800px) {
-  .bar nav { gap: 1rem; font-size: 0.9375rem; }
+  .bar { flex-direction: column; gap: 0.25rem; }
+  .bar nav { gap: 1.25rem; font-size: 0.9375rem; }
+  .backdrop { height: 70svh; object-position: 26% 50%; }
+  .climb { padding-top: 58svh; }
+  .climb > h1 { margin-left: 0; }
+  .cloud > h1 { margin-bottom: 34svh; }
   .flight { height: 520svh; }
   .mid-left, .mid-right { left: 0; right: auto; width: 100%; bottom: 9vh; }
   .low-left { bottom: 5.5rem; }
@@ -208,5 +226,5 @@ p { max-width: 62ch; text-wrap: pretty; }
 @media print {
   .no-print { display: none !important; }
   .page { padding: 0; min-height: 0; }
-  html, body { background: #fff !important; }
+  html, body, .cloud { background: #fff !important; }
 }

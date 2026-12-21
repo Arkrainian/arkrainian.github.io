@@ -59,8 +59,8 @@ export default function FlightStage() {
         <canvas ref={canvas} className={ready ? 'ready' : ''} aria-hidden="true" />
 
         <div className={cls(0, 'low-left')}>
-          <h1>Krish builds things that have to obey physics.</h1>
-          <p>Black holes, flight models and machine learning, by a high school student in Los Angeles.</p>
+          <h1>I build things that have to obey physics.</h1>
+          <p>I’m Krish, a high school student in Los Angeles working on black holes, flight models and machine learning.</p>
         </div>
 
         <div className={cls(1, 'mid-left')}>

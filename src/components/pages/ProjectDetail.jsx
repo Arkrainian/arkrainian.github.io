@@ -19,7 +19,7 @@ export default function ProjectDetail() {
 
   return (
     <article className="page" key={p.id}>
-      <Helmet><title>{`${p.name}, by Krish`}</title></Helmet>
+      <Helmet><title>{`${p.name}, Krish’s Domain`}</title></Helmet>
       <h1>{p.name}</h1>
       <p className="lead">{p.description}</p>
       {p.video && <Video id={p.video} title={p.title} />}

@@ -1,14 +1,16 @@
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { resumeData } from '../../data/resumeData';
+import storm from '../../img/jets/f22-storm.webp';
 
 const { experience, education, awards, secondResumeData } = resumeData;
 const { computerCompetencies } = secondResumeData.skillsAndCertifications;
 
 export default function Record() {
   return (
-    <div className="page cobalt">
-      <Helmet><title>Krish: experience, education and awards</title></Helmet>
+    <div className="page climb">
+      <img className="backdrop" src={storm} alt="" />
+      <Helmet><title>Record, Krish’s Domain</title></Helmet>
       <h1>Record</h1>
 
       <section id="experience" className="record">

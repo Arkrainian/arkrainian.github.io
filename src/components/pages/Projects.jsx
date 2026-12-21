@@ -5,7 +5,7 @@ import { work } from '../../data/work';
 export default function Projects() {
   return (
     <div className="page haze">
-      <Helmet><title>Work by Krish</title></Helmet>
+      <Helmet><title>Work, Krish’s Domain</title></Helmet>
       <h1>Work</h1>
       <WorkList items={work} />
     </div>

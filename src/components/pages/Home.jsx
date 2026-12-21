@@ -21,7 +21,7 @@ const roles = [
 export default function Home() {
   return (
     <>
-      <Helmet><title>Krish: physics simulations, flight models and machine learning</title></Helmet>
+      <Helmet><title>Krish’s Domain</title></Helmet>
       <FlightStage />
 
       <section className="singularity">

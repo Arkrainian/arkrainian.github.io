@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import Contact from './Contact';
+import SiteName from './SiteName';
 
 export default function Layout({ children }) {
   const { pathname, state } = useLocation();
@@ -42,7 +43,7 @@ export default function Layout({ children }) {
         Skip to content
       </a>
       <header className={`bar no-print ${onHaze ? 'on-haze' : ''} ${away ? 'away' : ''}`}>
-        <Link to="/" className="bar-name">Krish</Link>
+        <SiteName />
         <nav aria-label="Main">
           <NavLink to="/projects">Work</NavLink>
           <NavLink to="/record">Record</NavLink>

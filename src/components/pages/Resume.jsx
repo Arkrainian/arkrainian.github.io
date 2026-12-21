@@ -9,8 +9,7 @@ import {
   Cpu,
   HeartHandshake,
   Users,
-  Compass,
-  FileText
+  Compass
 } from 'lucide-react';
 
 const Resume = ({ defaultVersion }) => {
@@ -69,30 +68,27 @@ const Resume = ({ defaultVersion }) => {
             onClick={() => handleVersionChange(1)}
             className={`switcher-btn ${activeResume === 1 ? 'active' : ''}`}
           >
-            <FileText size={16} />
-            Résumé 1: Modern Visual Format
+            Visual
           </button>
           <button
             type="button"
             onClick={() => handleVersionChange(2)}
             className={`switcher-btn ${activeResume === 2 ? 'active' : ''}`}
           >
-            <FileText size={16} />
-            Résumé 2: Classic Academic Outline Format
+            Academic
           </button>
         </div>
 
         <div className="resume-actions-row">
           <button onClick={handlePrint} className="btn btn-primary">
             <Printer size={18} />
-            Print {activeResume === 1 ? 'Résumé 1' : 'Résumé 2'} (1-Page US Letter PDF)
+            Print or save as PDF
           </button>
         </div>
 
         <div className="print-hint-box">
           <p className="print-hint">
-            <strong>Print Setting:</strong> Paper Size: <strong>US Letter</strong> | Margins:{' '}
-            <strong>None</strong> | Background Graphics: <strong>ON</strong>
+            Print on US Letter with no margins and background graphics on.
           </p>
         </div>
       </div>
@@ -409,81 +405,32 @@ const Resume = ({ defaultVersion }) => {
         }
 
         .resume-controls {
-          margin-bottom: 1.5rem;
-          text-align: center;
           width: 100%;
-          max-width: 820px;
+          max-width: 8.5in;
+          margin-bottom: 1.5rem;
           display: flex;
-          flex-direction: column;
+          flex-wrap: wrap;
           align-items: center;
-          gap: 0.9rem;
-          background: rgba(30, 41, 59, 0.65);
-          padding: 1.2rem;
-          border-radius: 12px;
-          border: 1px solid rgba(255, 255, 255, 0.12);
-          backdrop-filter: blur(10px);
+          justify-content: space-between;
+          gap: 1rem;
         }
 
-        .resume-switcher {
-          display: flex;
-          gap: 0.6rem;
-          flex-wrap: wrap;
-          justify-content: center;
-          width: 100%;
-        }
+        .resume-switcher { display: flex; gap: 1.5rem; }
 
         .switcher-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.45rem;
-          padding: 0.6rem 1rem;
-          border-radius: 8px;
-          border: 1px solid rgba(56, 189, 248, 0.3);
-          background: rgba(15, 23, 42, 0.6);
-          color: #cbd5e1;
-          font-size: 0.88rem;
-          font-weight: 600;
+          padding: 0.4rem 0;
+          border: 0;
+          border-bottom: 2px solid transparent;
+          background: none;
+          font-size: 1.125rem;
+          font-weight: 560;
           cursor: pointer;
-          transition: all 0.2s ease;
         }
 
-        .switcher-btn:hover {
-          border-color: #38bdf8;
-          color: #ffffff;
-        }
+        .switcher-btn:hover, .switcher-btn.active { border-color: currentColor; }
 
-        .switcher-btn.active {
-          background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
-          color: #0f172a;
-          border-color: #38bdf8;
-          box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
-        }
-
-        .resume-actions-row {
-          display: flex;
-          gap: 0.75rem;
-          align-items: center;
-          justify-content: center;
-        }
-
-        .print-hint-box {
-          display: flex;
-          flex-direction: column;
-          gap: 0.25rem;
-        }
-
-        .print-hint {
-          font-size: 0.88rem;
-          color: var(--text-primary);
-          margin: 0;
-        }
-
-        .privacy-compliance-note {
-          font-size: 0.78rem;
-          color: #38bdf8;
-          margin: 0;
-          line-height: 1.35;
-        }
+        .print-hint-box { width: 100%; }
+        .print-hint { font-size: 0.9375rem; }
 
         /* US Letter 8.5in x 11in 1-Page Layout Container */
         .resume-paper {
@@ -493,7 +440,7 @@ const Resume = ({ defaultVersion }) => {
           background: #ffffff;
           color: #0f172a;
           padding: 0.26in 0.32in;
-          box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+          box-shadow: 0 1.5rem 4rem rgba(40,55,75,0.35);
           position: relative;
           font-size: 7.6pt;
           line-height: 1.24;
