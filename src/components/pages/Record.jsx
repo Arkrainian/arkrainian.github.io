@@ -3,8 +3,14 @@ import { Link } from 'react-router-dom';
 import { resumeData } from '../../data/resumeData';
 import storm from '../../img/jets/f22-storm.webp';
 
-const { experience, education, awards, secondResumeData } = resumeData;
+const { experience, education, awards, skills, otherSkills, secondResumeData } = resumeData;
 const { computerCompetencies } = secondResumeData.skillsAndCertifications;
+
+const skillGroups = [
+  ['Fully learned', skills.filter((s) => s.status === 'learned')],
+  ['Currently learning', skills.filter((s) => s.status === 'learning')],
+  ['Away from the keyboard', otherSkills],
+];
 
 export default function Record() {
   return (
@@ -54,13 +60,32 @@ export default function Record() {
         </div>
       </section>
 
-      <section id="skills" className="record">
+      <section id="tools" className="record">
         <h2>Tools</h2>
         <div>
           {computerCompetencies.map((c) => (
             <article key={c.category}>
               <h3>{c.category}</h3>
               <p>{c.items}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="skills" className="record">
+        <h2>Technical skills</h2>
+        <div>
+          {skillGroups.map(([group, items]) => (
+            <article key={group}>
+              <h3>{group}</h3>
+              <div className="skills">
+                {items.map((s) => (
+                  <details key={s.name} style={{ '--level': s.level / 100 }}>
+                    <summary><span>{s.name}</span><span className="meta">{s.level}%</span></summary>
+                    <p>{s.description}</p>
+                  </details>
+                ))}
+              </div>
             </article>
           ))}
           <p><Link className="button" to="/resume">Open the printable résumé</Link></p>
