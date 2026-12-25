@@ -291,6 +291,29 @@ export const resumeData = {
     ],
     projects: [
         {
+            id: 18,
+            order: -8,
+            title: "Cosmic Discovery",
+            description: "A solar system you can fly through, land on and break, on Windows or in your browser.",
+            details: "Cosmic Discovery is a gravity simulation of the solar system with 8 planets, 28 moons, 36 worlds you can walk on and a lab of 57 worked equations.",
+            study: [
+                ["The idea", "What happens if you swap the Sun for Betelgeuse? Mercury, Venus, Earth and Mars disappear inside it, and Jupiter only just survives. I wanted an app where you can ask that kind of question and watch the answer."],
+                ["What you can do", "Fly past 8 planets and 28 moons, or press Land and walk on any of 36 worlds. On the Moon one jump lasts about four seconds. On Mars the sunset is blue. The stars overhead come from a real catalogue, in their real positions.\n\nThen break it. Add a black hole nine times heavier than the Sun, swap the star, or change a planet’s mass and see what the rest of the system does."],
+                ["How it works", "Every planet, moon and star pulls on all the others, 144 times per simulated second, using Newton’s law of gravity and the leapfrog method. More than 200,000 ring and asteroid pieces move under that gravity too. The Windows version is C++ and OpenGL, with CUDA moving the particles on the graphics card. The browser version is JavaScript and WebGL, and also runs on phones."],
+                ["The Lab", "There are 57 equations, filled in with published figures from NASA, JPL and NIST. Each one shows its working step by step, and checks units, so adding kilometres to seconds is refused."],
+                ["Where it simplifies", "Distances between planets are squeezed so you can see them together, so a black hole run is not a forecast for the real solar system. The landscapes are invented to fit what is known about each world. They are not real maps."]
+            ],
+            tech: ["C++", "OpenGL", "CUDA", "JavaScript", "WebGL"],
+            media: {
+                type: "video",
+                url: "https://www.youtube.com/embed/v5BqUf6BWkw"
+            },
+            links: {
+                demo: "https://cosmic-discovery-pearl.vercel.app",
+                video: "https://youtu.be/v5BqUf6BWkw"
+            }
+        },
+        {
             id: 16,
             order: -10,
             title: "Singularity: Black Hole Simulator",

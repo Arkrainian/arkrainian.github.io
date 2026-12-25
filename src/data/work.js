@@ -2,6 +2,7 @@ import { resumeData } from './resumeData';
 
 // Short names and one-line summaries for lists. Full text lives in resumeData.
 const short = {
+  18: ['Cosmic Discovery', 'A solar system you can fly through, land on and break'],
   16: ['Singularity', 'A black hole simulator that traces real light paths'],
   17: ['Su-57 flight model', 'Quadratic drag, thrust vectoring and real energy loss'],
   3: ['Solar System', 'N-body gravity in C++, for the Congressional App Challenge'],

@@ -5,10 +5,10 @@ import Video from '../Video';
 import { paragraphs, work } from '../../data/work';
 
 const LINKS = [
+  ['demo', 'Try it in your browser'],
   ['code', 'Source code'],
   ['video', 'Watch on YouTube'],
   ['presentation', 'Slides'],
-  ['demo', 'Open the site'],
 ];
 
 export default function ProjectDetail() {
@@ -29,7 +29,7 @@ export default function ProjectDetail() {
           <ul>{p.tech.map((t) => <li key={t}>{t}</li>)}</ul>
           <p className="buttons">
             {LINKS.filter(([k]) => p.links?.[k]).map(([k, label]) => (
-              <a key={k} className="button quiet" href={p.links[k]} target="_blank" rel="noreferrer">
+              <a key={k} className={`button ${k === 'demo' ? '' : 'quiet'}`} href={p.links[k]} target="_blank" rel="noreferrer">
                 {p.links[k].includes('scratch.mit') ? 'Play on Scratch' : label}
               </a>
             ))}

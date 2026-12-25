@@ -5,6 +5,7 @@ import Video from '../Video';
 import WorkList from '../WorkList';
 import { work } from '../../data/work';
 import { resumeData } from '../../data/resumeData';
+import rings from '../../img/saturn-rings.webp';
 import f22 from '../../img/jets/f22-iridescent.webp';
 import su57 from '../../img/jets/su57-iridescent.webp';
 
@@ -42,6 +43,26 @@ export default function Home() {
               <a className="button" href="https://github.com/Arkrainian/BlackHoleProject" target="_blank" rel="noreferrer">Source on GitHub</a>
               <Link className="button quiet" to="/projects/16">Read the case study</Link>
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="cosmic">
+        <img className="cosmic-photo" src={rings} alt="Saturn seen from inside its rings in Cosmic Discovery, with thousands of separate pieces of ice drifting past" loading="lazy" />
+        <div className="cosmic-body">
+          <h2>Cosmic Discovery</h2>
+          <div className="singularity-text">
+            <p className="lead">A solar system you can fly through, land on and break. Every rock in this picture is a separate piece moved by gravity.</p>
+            <div>
+              <p>
+                Walk on 36 worlds under a real star sky, work through 57 equations in the Lab, or send a black hole
+                through the planets and see which ones keep the Sun. It runs on Windows in C++ and CUDA, and in your browser.
+              </p>
+              <p className="buttons">
+                <a className="button" href="https://cosmic-discovery-pearl.vercel.app" target="_blank" rel="noreferrer">Try it in your browser</a>
+                <Link className="button quiet" to="/projects/18">Read the case study</Link>
+              </p>
+            </div>
           </div>
         </div>
       </section>
